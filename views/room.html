@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestisci stanza</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/jquery.js" defer></script>
+  <script src="/vendor/chart.js" defer></script>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/scripts/common.js" defer></script>
+  <script src="/scripts/drawChart.js" defer></script>
+  <script src="/scripts/room.js" defer></script>
+  <script src="/scripts/roomCommands.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/login" id="backtorooms" class="hdash">Torna indietro</a>
+  </header>
+  <h1 class="hdash" id="roomTitle">Stanza</h1>
+
+  <h1 class="hdash" data-toggle="#monitoraggio">Monitoraggio</h1>
+  <div id="monitoraggio" class="divdash">
+    <h2>Valori rilevati:</h2>
+    <p id="umidita">Rilevamento umidità in corso...</p>
+    <p id="temperatura">Rilevamento temperatura in corso...</p>
+    <h2>Stato stanza:</h2>
+    <p id="modalita">Rilevamento modalità in corso...</p>
+    <p id="ventilatore">Rilevamento stato ventilatore in corso...</p>
+    <p id="soglia">Rilevamento soglia in corso...</p>
+    <p id="users"></p>
+    <div class="containergrafico">
+      <h3>Grafico Temperatura</h3>
+      <canvas id="myChartTemp"></canvas>
+    </div>
+    <div class="containergrafico">
+      <h3>Grafico Umidità</h3>
+      <canvas id="myChartHum"></canvas>
+    </div>
+  </div>
+
+  <h1 class="hdash" data-toggle="#roomDetails">Impostazioni stanza</h1>
+  <div id="roomDetails">
+    <div class="divdash">
+      <h3>Imposta Soglie</h3>
+      <form id="formSoglie" class="formsettings">
+        <select id="menu" aria-label="Soglia">
+          <option value="opzione1">Estiva: 26 °C e 60% di umidità</option>
+          <option value="opzione2">Invernale: 22 °C e 50% di umidità</option>
+          <option value="opzione3">Personalizza le soglie</option>
+        </select>
+        <div id="inputs">
+          <input type="text" inputmode="decimal" id="sogliaTemperatura" placeholder="Temperatura °C (0-50)" aria-label="Temperatura in gradi">
+          <input type="text" inputmode="decimal" id="sogliaUmidita" placeholder="Umidità % (0-100)" aria-label="Umidità in percentuale">
+        </div>
+        <input type="submit" value="Imposta Soglia" class="setoptionsubmit">
+      </form>
+    </div>
+    <div class="divdash">
+      <h3>Modalità ventilatore</h3>
+      <form id="formModVent" class="formsettings">
+        <label><input type="radio" name="opzionemod" value="auto_fan" required> Automatica</label>
+        <label><input type="radio" name="opzionemod" value="manu_fan"> Manuale</label><br>
+        <input type="submit" value="Imposta Modalità" class="setoptionsubmit">
+      </form>
+    </div>
+    <div class="divdash">
+      <h3>Ventilatore</h3>
+      <p>Accenderlo o spegnerlo passa alla modalità manuale.</p>
+      <form id="formVent" class="formsettings">
+        <label><input type="radio" name="opzioneven" value="start_fan" required> Acceso</label>
+        <label><input type="radio" name="opzioneven" value="stop_fan"> Spento</label><br>
+        <input type="submit" value="Imposta Ventilatore" class="setoptionsubmit">
+      </form>
+    </div>
+  </div>
+</body>
+</html>

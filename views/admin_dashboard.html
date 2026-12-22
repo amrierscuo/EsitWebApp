@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amministrazione</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/jquery.js" defer></script>
+  <script src="/scripts/common.js" defer></script>
+  <script src="/scripts/getRoomsAdmin.js" defer></script>
+</head>
+<body>
+  <h1 class="hdash">Benvenuto Amministratore, <a href="/logout">Esci dall'account</a></h1>
+  <h1 class="hdash" data-toggle="#rooms">Stanze</h1>
+  <ul id="rooms" class="cardboard-room"></ul>
+
+  <h1 class="hdash" data-toggle="#createroom">Crea una nuova stanza</h1>
+  <div class="divdash" id="createroom">
+    <form id="createRoomForm" class="formsettings">
+      <input type="text" id="scheda" placeholder="Indirizzo MAC della scheda, es. 84:F3:EB:76:E9:9B" aria-label="Indirizzo MAC della scheda" required><br>
+      <button type="submit" class="setoptionsubmit">Crea</button>
+    </form>
+  </div>
+
+  <h1 class="hdash" data-toggle="#assign">Assegna una stanza a un utente</h1>
+  <div class="divdash" id="assign">
+    <form id="assignRoomForm" class="formsettings">
+      <select id="utenti" class="adminselect" aria-label="Utente" required></select>
+      <select id="stanze" class="adminselect" aria-label="Stanza" required></select><br>
+      <button type="submit" class="setoptionsubmit">Assegna</button>
+    </form>
+  </div>
+
+  <h1 class="hdash" data-toggle="#disassign">Rimuovi una stanza da un utente</h1>
+  <div class="divdash" id="disassign">
+    <form id="disassociateRoomForm" class="formsettings">
+      <select id="utentid" class="adminselect" aria-label="Utente" required></select>
+      <select id="stanzed" class="adminselect" aria-label="Stanza" required></select><br>
+      <button type="submit" class="setoptionsubmit">Rimuovi</button>
+    </form>
+  </div>
+</body>
+</html>
